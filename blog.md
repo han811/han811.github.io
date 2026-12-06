@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Blog
-description: Occasional columns on things I've been studying: robot learning, RL, and engineering notes.
+description: "Occasional columns on things I've been studying: robot learning, RL, and engineering notes."
 permalink: /blog/
 ---
 
