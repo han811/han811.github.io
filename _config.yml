@@ -36,7 +36,7 @@ nav:
   - { title: CV,           url: "https://drive.google.com/file/d/1hgfFzFpaLTZjCnNlBRN3P6ymjFCuTjdK/view?usp=sharing", external: true }
 
 # ---- build (all plugins below are in GitHub Pages' allow-list) ----
-plugins: [jekyll-feed, jekyll-seo-tag, jekyll-sitemap, jekyll-redirect-from]
+plugins: [jekyll-seo-tag, jekyll-sitemap, jekyll-redirect-from]
 collections_dir: content
 data_dir: content/_data
 collections:
@@ -47,7 +47,6 @@ defaults:
   - { scope: { path: "", type: projects },  values: { layout: project } }
   - { scope: { path: "assets" },            values: { sitemap: false } }
 permalink: /blog/:year/:title/
-excerpt_separator: <!--more-->
 markdown: kramdown
 kramdown:
   input: GFM

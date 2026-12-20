@@ -1,0 +1,10 @@
+---
+title: Blog
+description: Notes on robot learning and engineering.
+permalink: /blog/
+---
+{% if site.posts.size > 0 %}
+  {% include post-list.html posts=site.posts %}
+{% else %}
+  <p class="empty">No posts yet.</p>
+{% endif %}

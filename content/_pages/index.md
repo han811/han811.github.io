@@ -76,11 +76,12 @@ permalink: /
 </section>
 
 {% if site.posts.size > 0 %}
-<section class="section" id="writing">
-  <div class="section-head"><h2>Writing</h2><a class="more" href="{{ '/blog/' | relative_url }}">All posts &rarr;</a></div>
-  <div class="post-list">
-    {% assign latest = site.posts | slice: 0, 5 %}
-    {% include post-list.html posts=latest %}
+<section class="section" id="blog">
+  <div class="section-head">
+    <h2>Blog</h2>
+    <a class="more" href="{{ '/blog/' | relative_url }}">All posts &rarr;</a>
   </div>
+  {% assign latest = site.posts | slice: 0, 5 %}
+  {% include post-list.html posts=latest %}
 </section>
 {% endif %}
