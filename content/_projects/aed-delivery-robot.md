@@ -1,10 +1,9 @@
 ---
 title: Autonomous AED Delivery Robot
-category: Research
 org: Yonsei University
 role: Graduation Project
-period: Sep 2019 - Dec 2019
-date: 2019-12-01   # end of the period; lists are sorted newest first
+start: 2019-09
+end: 2019-12
 image: /assets/img/projects/aed-robot.jpg
 summary: Designed and built an autonomous AED delivery robot from the ground up, including all hardware and software.
 tags: [Mobile Robot, Hardware, Navigation]

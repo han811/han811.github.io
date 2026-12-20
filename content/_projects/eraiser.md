@@ -1,10 +1,8 @@
 ---
 title: erAIser
-category: Research
-home: true   # shown on the home page
 role: Project Member
-period: Mar 2021 - Jul 2021
-date: 2021-07-01   # end of the period; lists are sorted newest first
+start: 2021-03
+end: 2021-07
 image: /assets/img/projects/eraiser-after.jpg
 summary: Removing unwanted objects from video with segmentation, inpainting, and animation models. I implemented the VINet-based inpainting stage.
 tags: [Video Inpainting, Computer Vision, Deep Learning]

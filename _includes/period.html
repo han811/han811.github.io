@@ -1,0 +1,6 @@
+{{- include.entry.start | append: "-01" | date: "%b %Y" }} –
+{% if include.entry.end -%}
+  {{ include.entry.end | append: "-01" | date: "%b %Y" }}
+{%- else -%}
+  Present
+{%- endif -%}

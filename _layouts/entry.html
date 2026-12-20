@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article class="entry">
+  <header class="post-header">
+    {% assign section_url = page.collection | prepend: '/' | append: '/' %}
+    {% assign section = site.data.links.nav | where: "url", section_url | first %}
+    <p class="eyebrow"><a href="{{ section_url | relative_url }}">{{ section.title | escape }}</a></p>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="post-meta">
+      {% if page.role %}<span>{{ page.role }}</span>{% endif %}
+      {% if page.org %}<span>{{ page.org }}</span>{% endif %}
+      <span>{% include period.html entry=page %}</span>
+    </p>
+    {% if page.tags.size > 0 %}
+      <ul class="tags">
+        {% for tag in page.tags %}<li>{{ tag | escape }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  </header>
+  <div class="prose">{{ content }}</div>
+</article>

@@ -1,39 +1,22 @@
-(function () {
-  var root = document.documentElement;
+document.querySelector('.theme-toggle').addEventListener('click', () => {
+  const root = document.documentElement;
+  const current = root.dataset.theme ||
+    (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  root.dataset.theme = current === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+});
 
-  // --- Theme toggle -------------------------------------------------------
-  function currentTheme() {
-    var t = root.getAttribute('data-theme');
-    if (t === 'dark' || t === 'light') return t;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-  var toggle = document.querySelector('[data-theme-toggle]');
-  if (toggle) {
-    toggle.addEventListener('click', function () {
-      var next = currentTheme() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-    });
-  }
-
-  // --- Math ---------------------------------------------------------------
-  // With kramdown's math_engine disabled, $$...$$ reaches the browser as
-  // \(...\) / \[...\] (kramdown 2.4, used by GitHub Pages) or as
-  // <span|div class="kdmath"> (kramdown >= 2.5). Render both with KaTeX.
-  if (window.katex) {
-    document.querySelectorAll('.kdmath').forEach(function (el) {
-      var tex = el.textContent.trim().replace(/^\$\$?/, '').replace(/\$\$?$/, '');
-      try { window.katex.render(tex, el, { displayMode: el.tagName === 'DIV', throwOnError: false }); } catch (e) {}
-    });
-    if (window.renderMathInElement) {
-      window.renderMathInElement(document.getElementById('main') || document.body, {
-        delimiters: [
-          { left: '\\[', right: '\\]', display: true },
-          { left: '\\(', right: '\\)', display: false }
-        ],
-        ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
-        throwOnError: false
-      });
+// Load research previews only while they are visible.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const previews = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) target.play().catch(() => {});
+      else target.pause();
     }
-  }
-})();
+  });
+  document.querySelectorAll('.pub-thumb video').forEach(video => previews.observe(video));
+}
+
+if (window.renderMathInElement) {
+  window.renderMathInElement(document.getElementById('main'), { throwOnError: false });
+}

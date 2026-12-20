@@ -1,16 +1,14 @@
 ---
 title: Samsung Research
-category: Work
-permalink: /experience/samsung-research/
-org: Samsung Research
-org_url: https://research.samsung.com/
+home: true
 role: Robotics Research Engineer
-period: Jul 2022 - Aug 2026
-date: 2026-08-01   # end of the period; lists are sorted newest first
-image: /assets/img/projects/samsung-research.jpg
-summary: VLA models, imitation learning, and RL fine-tuning for precise manipulation and humanoid control. Sound source localization for Samsung Ballie.
+start: 2022-07
+end: 2026-08
+image: /assets/img/work-experience/samsung-research.jpg
+summary: Developed robot learning methods for precision assembly and deployed sound source localization on Samsung Ballie.
 tags: [VLA, Imitation Learning, Reinforcement Learning, Humanoid, Sound Source Localization]
 redirect_from:
+  - /experience/samsung-research/
   - /projects/samsung_research/
 ---
 
@@ -20,15 +18,15 @@ As a Robotics Research Engineer at [Samsung Research](https://research.samsung.c
 
 - Developed a **reinforcement learning post-training** method for VLA models: trained **residual RL policies** on top of the pre-trained VLA and imitation-learning policies, targeting precise assembly tasks with **2 mm tolerance** on real hardware. Also explored training a small policy with offline RL and fine-tuning it online (following [residual assembly](https://residual-assembly.github.io/) and [WSRL](https://zhouzypaul.github.io/wsrl/)).
 - Benchmarked existing VLA models ([π0](https://www.physicalintelligence.company/blog/pi0), [π0.5](https://www.physicalintelligence.company/blog/pi05), [GR00T N1.7](https://github.com/NVIDIA/Isaac-GR00T), [OpenVLA-OFT](https://openvla-oft.github.io/)) across multiple robot platforms, including the **RB-Y1 humanoid**, and built a unified VLA deployment framework for systematic evaluation from coarse- to fine-grained tasks.
-- Collaborated with academic labs, industry partners, and startups.
+- Built a ROS 2 deployment stack for VLA models on Jetson Orin and Jetson Thor.
 
 {% include youtube.html id="owLx0JoQ_UE" start=335 title="Samsung Tech Conference 2025" caption="Humanoid manipulation demo I worked on, shown at the 2025 Samsung Tech Conference (from 5:35)." %}
 
 {% include youtube.html id="KnW9lU0lK5g" start=165 title="NVIDIA promotional video" caption="A short appearance of the RB-Y1 humanoid control in an NVIDIA promotional video (2:45)." %}
 
-## End-to-end policies for bi-manual assembly
+## End-to-end policies for bimanual assembly
 
-- Designed an imitation-learning architecture that incorporates **force/torque sensing** for high-precision bi-manual assembly, building on [Octo](https://octo-models.github.io/). Added vision backbones for stronger spatial perception and built tooling that automates data acquisition.
+- Designed an imitation-learning architecture that incorporates **force/torque sensing** for high-precision bimanual assembly, building on [Octo](https://octo-models.github.io/). Added vision backbones for stronger spatial perception and built tooling that automates data acquisition.
 - Benchmarked behavior cloning models ([ACT](https://tonyzhaozh.github.io/aloha/), [Diffusion Policy](https://diffusion-policy.cs.columbia.edu/), [Octo](https://octo-models.github.io/)) across diverse manipulation tasks.
 
 ## Dexterous in-hand manipulation via reinforcement learning

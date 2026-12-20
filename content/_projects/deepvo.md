@@ -1,10 +1,9 @@
 ---
 title: Deep Visual Odometry for Robot Navigation
-category: Research
 org: Tobigs
 role: Team Project
-period: Mar 2020 - Jul 2020
-date: 2020-07-01   # end of the period; lists are sorted newest first
+start: 2020-03
+end: 2020-07
 image: /assets/img/projects/deepvo-hardware.jpg
 summary: DeepVO as an EKF measurement model in the ROS navigation stack, evaluated against noisy wheel odometry on a real robot.
 tags: [Visual Odometry, Deep Learning, ROS, Navigation]

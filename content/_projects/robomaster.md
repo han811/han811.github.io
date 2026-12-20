@@ -1,11 +1,9 @@
 ---
 title: ICRA 2019 RoboMaster AI Challenge
-category: Research
-home: true   # shown on the home page
 org: Team Roboin, Yonsei University
 role: Team Captain
-period: Dec 2018 - May 2019
-date: 2019-05-01   # end of the period; lists are sorted newest first
+start: 2018-12
+end: 2019-05
 image: /assets/img/projects/robomaster.jpg
 summary: Led Yonsei's team Roboin to 3rd place among 39 teams. Navigation (DWA), YOLOv3 perception, and RL-based behavior policies.
 tags: [Navigation, Perception, Reinforcement Learning, Competition]

@@ -1,56 +1,32 @@
 title: Taehan Kim
-tagline: Robotics AI Engineer
-description: >-
-  Taehan Kim is a robotics AI engineer working on learning-based robot
-  manipulation and humanoids: vision-language-action models, imitation
-  learning, and reinforcement learning. Currently at Ludo Robotics,
-  previously Samsung Research.
+tagline: Robotics Research Engineer
 url: https://han811.github.io
+baseurl: ""
 lang: en
 timezone: Asia/Seoul
 
 author:
   name: Taehan Kim
-  email: kimuw42@gmail.com
-  role: AI/ML Research Engineer
-  affiliation: Ludo Robotics
-  affiliation_url: https://www.ludorobotics.ai/
-  photo: /assets/img/profile.jpg
 
-cv_url: https://drive.google.com/file/d/1hgfFzFpaLTZjCnNlBRN3P6ymjFCuTjdK/view?usp=sharing
-
-# Buttons under the bio (icon names: mail, github, linkedin, scholar, file)
-links:
-  - { name: Email,          icon: mail,     url: "mailto:kimuw42@gmail.com" }
-  - { name: GitHub,         icon: github,   url: https://github.com/han811 }
-  - { name: LinkedIn,       icon: linkedin, url: https://www.linkedin.com/in/taehan-kim-2286b1241 }
-  - { name: Google Scholar, icon: scholar,  url: "https://scholar.google.com/citations?user=P6YpXMAAAAAJ" }
-  - { name: CV,             icon: file,     url: "https://drive.google.com/file/d/1hgfFzFpaLTZjCnNlBRN3P6ymjFCuTjdK/view?usp=sharing" }
-
-nav:
-  - { title: Home,         url: / }
-  - { title: Work Experience, url: /experience/ }
-  - { title: Publications, url: /publications/ }
-  - { title: Projects,     url: /projects/ }
-  - { title: Blog,         url: /blog/ }
-  - { title: CV,           url: "https://drive.google.com/file/d/1hgfFzFpaLTZjCnNlBRN3P6ymjFCuTjdK/view?usp=sharing", external: true }
-
-# ---- build (all plugins below are in GitHub Pages' allow-list) ----
+# Build
+theme: null
 plugins: [jekyll-seo-tag, jekyll-sitemap, jekyll-redirect-from]
 collections_dir: content
 data_dir: content/_data
 collections:
+  work-experience: { output: true, permalink: /work-experience/:name/ }
   projects: { output: true, permalink: /projects/:name/ }
 defaults:
-  - { scope: { path: "" },                  values: { layout: page, image: /assets/img/profile.jpg } }
-  - { scope: { path: "", type: posts },     values: { layout: post, math: false } }
-  - { scope: { path: "", type: projects },  values: { layout: project } }
-  - { scope: { path: "assets" },            values: { sitemap: false } }
+  - { scope: { path: "", type: pages },           values: { layout: page, image: /assets/img/profile.jpg } }
+  - { scope: { path: "", type: posts },           values: { layout: post } }
+  - { scope: { path: "", type: work-experience }, values: { layout: entry } }
+  - { scope: { path: "", type: projects },        values: { layout: entry } }
+  - { scope: { path: "assets" },                  values: { sitemap: false } }
+
 permalink: /blog/:year/:title/
-markdown: kramdown
+future: false
 kramdown:
-  input: GFM
-  math_engine: ~   # leave $$…$$ as-is; KaTeX renders it in the browser (see assets/js/main.js)
+  math_engine: mathjax  # Match GitHub Pages delimiters. KaTeX displays the math.
 sass: { style: compressed }
 include: [_pages]
-exclude: [README.md, CLAUDE.md, compose.yaml]
+exclude: [README.md, CLAUDE.md, AGENTS.md, compose.yaml]

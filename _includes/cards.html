@@ -1,0 +1,16 @@
+{% assign cards = include.items | sort: "start" | reverse %}
+<div class="cards">
+  {% for item in cards %}
+    <a class="card" href="{{ item.url | relative_url }}">
+      {% if item.image %}
+        <img class="card-media" src="{{ item.image | relative_url }}" alt="" loading="lazy">
+      {% endif %}
+      <h3>{{ item.title | escape }}</h3>
+      <p class="card-meta">
+        {% if item.role %}{{ item.role }}<br>{% endif %}
+        {% include period.html entry=item %}
+      </p>
+      <p>{{ item.summary | escape }}</p>
+    </a>
+  {% endfor %}
+</div>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+<html lang="{{ page.lang | default: site.lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,8 @@
   <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  {% assign asset_version = site.time | date: '%s' %}
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ asset_version }}">
   {% if page.math %}
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -27,19 +28,17 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header wrap">
-    {% unless page.url == "/" %}<a class="brand" href="{{ '/' | relative_url }}">{{ site.author.name }}</a>{% endunless %}
     <nav class="site-nav" aria-label="Main">
-      {% for item in site.nav %}
-        {% assign active = false %}
-        {% if item.url == "/" %}{% if page.url == "/" %}{% assign active = true %}{% endif %}{% elsif page.url contains item.url %}{% assign active = true %}{% endif %}
-        <a href="{% if item.external %}{{ item.url }}{% else %}{{ item.url | relative_url }}{% endif %}"
-           {% if active %}class="active" aria-current="page"{% endif %}
-           {% if item.external %}target="_blank" rel="noopener"{% endif %}>{{ item.title }}</a>
+      {% assign path = page.url | split: "/" %}
+      {% for item in site.data.links.nav %}
+        {% assign target = item.url | split: "/" %}
+        <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif target[1] and path[1] == target[1] %} aria-current="location"{% endif %}>{{ item.title | escape }}</a>
       {% endfor %}
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">
-        {% include icon.html name="sun" %}{% include icon.html name="moon" %}
-      </button>
+      <a class="cv" href="{{ site.data.links.cv | escape }}" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span></a>
     </nav>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      {% include icon.html name="sun" %}{% include icon.html name="moon" %}
+    </button>
   </header>
   <main id="main" class="wrap">
     {{ content }}
@@ -48,6 +47,6 @@
     <span>&copy; {{ site.author.name }}</span>
     <a href="https://github.com/han811/han811.github.io">Source</a>
   </footer>
-  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ asset_version }}" defer></script>
 </body>
 </html>

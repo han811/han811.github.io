@@ -1,0 +1,96 @@
+---
+layout: default
+---
+{% assign jobs = site.work-experience | sort: "start" | reverse %}
+{% assign current = jobs | first %}
+<section class="hero">
+  <div class="identity">
+    <h1>{{ site.author.name }}</h1>
+    {% if current and current.end == nil %}
+      <p class="role">
+        {{ current.role }} at
+        <a href="{{ current.website | default: current.url | relative_url | escape }}"{% if current.website %} target="_blank" rel="noopener"{% endif %}>{{ current.title }}</a>
+      </p>
+    {% endif %}
+  </div>
+  <img class="hero-photo" src="{{ page.image | relative_url }}" alt="{{ site.author.name }}" width="184" height="184">
+  <div class="bio">{{ content }}</div>
+  <div class="links">
+    {% for link in site.data.links.contact %}
+      <a href="{{ link.url | escape }}"{% unless link.url contains "mailto:" %} target="_blank" rel="noopener"{% endunless %}>{% include icon.html name=link.icon %}{{ link.name }}</a>
+    {% endfor %}
+    <a href="{{ site.data.links.cv | escape }}" target="_blank" rel="noopener">{% include icon.html name="file" %}CV</a>
+  </div>
+</section>
+
+<section id="robots" class="robots">
+  <h2>Robots I've worked with</h2>
+  <div class="robots-grid">
+    {% for robot in site.data.robots %}
+      <a class="robot" href="{{ robot.url | relative_url }}">
+        <img src="{{ robot.image | relative_url }}" alt="" loading="lazy" width="68" height="68">
+        <span>{{ robot.name | escape }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section" id="education">
+  <div class="section-head"><h2>Education</h2></div>
+  <div class="xp-list">
+    <div class="xp">
+      <div>
+        <span class="xp-org">{{ page.education.school }}</span>
+        <span class="xp-role">{{ page.education.degree }}</span>
+      </div>
+      <span class="xp-period">{% include period.html entry=page.education %}</span>
+    </div>
+  </div>
+</section>
+
+{% assign featured_jobs = jobs | where: "home", true %}
+{% if featured_jobs.size > 0 %}
+<section class="section" id="work-experience">
+  <div class="section-head">
+    <h2>Work Experience</h2>
+    <a class="more" href="{{ '/work-experience/' | relative_url }}">All work experience &rarr;</a>
+  </div>
+  <div class="xp-list">
+    {% for job in featured_jobs %}
+      <div class="xp">
+        <div>
+          <a class="xp-org" href="{{ job.url | relative_url }}">{{ job.title }}</a>
+          <span class="xp-role">{{ job.role }}</span>
+        </div>
+        <span class="xp-period">{% include period.html entry=job %}</span>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% assign papers = site.data.publications | where: "home", true %}
+{% if papers.size > 0 %}
+<section class="section" id="publications">
+  <div class="section-head">
+    <h2>Publications</h2>
+    <a class="more" href="{{ '/publications/' | relative_url }}">All publications &rarr;</a>
+  </div>
+  <div class="pub-list">
+    {% for paper in papers %}
+      {% include publication.html paper=paper %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if site.posts.size > 0 %}
+<section class="section" id="blog">
+  <div class="section-head">
+    <h2>Blog</h2>
+    <a class="more" href="{{ '/blog/' | relative_url }}">All posts &rarr;</a>
+  </div>
+  {% assign latest = site.posts | slice: 0, 5 %}
+  {% include post-list.html posts=latest %}
+</section>
+{% endif %}

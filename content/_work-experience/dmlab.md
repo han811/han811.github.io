@@ -1,22 +1,20 @@
 ---
-title: Deep Machine Lab
-category: Work
-permalink: /experience/dmlab/
+title: DMLab
 org: Deep Machine Lab (now BEN)
-org_url: https://beninc.ai/
-role: Research Engineer Intern
-period: Jul 2020 - Jan 2021
-date: 2021-01-01   # end of the period; lists are sorted newest first
-image: /assets/img/projects/dmlab.jpg
+role: Research Engineer Intern (Part-Time)
+start: 2020-07
+end: 2021-01
+image: /assets/img/work-experience/dmlab.jpg
 summary: Real-time face and object detection on the Google Coral Edge TPU, and a DialoGPT-based chatbot for an emotion-aware interactive avatar.
 tags: [Edge AI, Object Detection, Chatbot]
 redirect_from:
+  - /experience/dmlab/
   - /projects/dmlab/
 ---
 
 As a Research Engineer Intern at Deep Machine Lab, I built two pieces of an **emotion-aware interactive AI avatar**: on-device perception and a supportive dialogue model.
 
-Deep Machine Lab has since merged into [Brand Engagement Network (BEN)](https://beninc.ai/), which trades on NASDAQ as **BNAI** ([article](https://www.mk.co.kr/en/it/10996415), [press release](https://www.nasdaq.com/press-release/ben-launches-iskye-ai-platform-2025-04-22)).
+Deep Machine Lab has since merged into [Brand Engagement Network (BEN)](https://brandengagementnetwork.com/), which trades on NASDAQ as **BNAI** ([article](https://www.mk.co.kr/en/it/10996415), [press release](https://www.nasdaq.com/press-release/ben-launches-iskye-ai-platform-2025-04-22)).
 
 ## On-device perception on the Coral Edge TPU
 

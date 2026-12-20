@@ -1,11 +1,9 @@
 ---
 title: Multi-Sensor Fusion for Robotic Arms
-category: Research
-home: true   # shown on the home page
 org: MLCS Lab, Yonsei University
 role: Undergraduate Researcher
-period: Jun 2019 - Nov 2020
-date: 2020-11-01   # end of the period; lists are sorted newest first
+start: 2019-06
+end: 2020-11
 image: /assets/img/projects/vrep.jpg
 summary: A multi-modal VAE that fuses RGB-D images, joint states, and pressure data for reinforcement learning of a robotic arm (graduation thesis).
 tags: [VAE, Sensor Fusion, Reinforcement Learning, Simulation]
