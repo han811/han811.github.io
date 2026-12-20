@@ -1,57 +1,37 @@
-# han811.github.io
+# [Taehan Kim](https://han811.github.io)
 
-[han811.github.io](https://han811.github.io) 소스. 테마·플러그인 최소화한 Jekyll 사이트이며, `main`에 push하면 GitHub Pages가 알아서 빌드합니다
-(Settings → Pages → Source: *Deploy from a branch*, `main` / `/ (root)`).
+Personal website built with Jekyll and hosted on GitHub Pages.
 
-## 로컬 미리보기
+## Local preview
 
-```bash
-docker compose up      # → http://localhost:4000  (첫 실행만 이미지 빌드로 몇 분 소요)
-```
+Start Docker Desktop, run `docker compose up -d` in this directory, and open [localhost:4000](http://localhost:4000). Edits reload automatically. After changing `_config.yml`, run `docker compose restart site`. Run `docker compose stop` to stop the preview.
 
-파일을 고치면 자동으로 다시 빌드되고, 브라우저 새로고침만 하면 됩니다. Ctrl+C로 종료.
+## Editing the site
 
-## 어디를 고치나
+Edit the files in [content/](content/) to update the site. Adding a post, job or project automatically updates its list.
 
-| 하고 싶은 것 | 파일 |
-|---|---|
-| 소개글, 소속, 링크, 메뉴 | `index.md`, `_config.yml` |
-| 경력 / 학력 | `_data/experience.yml` |
-| 논문 / 특허 | `_data/publications.yml` (썸네일: `assets/img/publications/`) |
-| 홈의 로봇 목록 | `_data/robots.yml` |
-| 경력 상세 / 프로젝트 | `_projects/<slug>.md`, front matter의 `category`(Work → /experience/, Research → /projects/), `date`(기간 종료 시점, 최신순 정렬 기준), `home: true`(홈에 노출), `image`, `summary` |
-| 블로그 글 | `_posts/YYYY-MM-DD-slug.md` (아래 참고) |
-| 색상 / 폰트 | `assets/css/main.scss` 맨 위 tokens 섹션 |
+| Menu | Content | Page |
+| --- | --- | --- |
+| Home | [Bio and education](content/_pages/index.md) and [robots](content/_data/robots.yml) | [Home layout](_layouts/home.html) |
+| Publications | [Papers](content/_data/publications.yml) | [Publications](content/_pages/publications.html) |
+| Work Experience | [Jobs](content/_work-experience/) | [Work Experience](content/_pages/work-experience.html) |
+| Projects | [Projects](content/_projects/) | [Projects](content/_pages/projects.html) |
+| Blog | [Posts](content/_posts/) | [Blog](content/_pages/posts.html) |
 
-## 블로그 글 쓰기
+Edit [links.yml](content/_data/links.yml) for the menu, contact links and CV. Images and videos live in [assets/img/](assets/img/).
 
-`_posts/2026-09-20-my-post.md`처럼 만들면 `/blog/2026/my-post/`에 올라갑니다.
+Each [page](content/_pages/) sets its public URL with `permalink`. Shared templates live in [_layouts/](_layouts/) and [_includes/](_includes/). Edit [main.scss](assets/css/main.scss) for styling.
 
-````markdown
----
-title: 글 제목
-tags: [robot-learning]   # 선택
-math: true               # 수식 쓸 때만 (KaTeX 로드)
----
-첫 문단은 RSS 요약으로 쓰입니다.
-<!--more-->
+## Writing a post
 
-* TOC
-{:toc}
+Copy [content/_posts/_template.md](content/_posts/_template.md) to `content/_posts/YYYY-MM-DD-slug.md`. Set the title and write below the second `---`. Remove `lang: ko` for English posts. Uncomment `math: true` for KaTeX.
 
-인라인 수식 $$\pi_\theta(a \mid s)$$, 블록 수식은 한 줄을 통째로:
+For example, `content/_posts/2026-09-20-robot-learning.md` appears at `/blog/2026/robot-learning/`. The home page lists the five most recent posts. Future posts appear on the first build after their date in Seoul.
 
-$$
-J(\theta) = \mathbb{E}_{\tau \sim \pi_\theta}\left[\sum_t \gamma^t r_t\right]
-$$
+## Updating research and work
 
-```python
-print("코드 블록은 자동 하이라이팅")
-```
+Use `home: true` to feature a paper or job on the home page. Add new papers at the top of the publications file. The first link opens when a reader clicks the title or thumbnail.
 
-{% include figure.html src="/assets/img/posts/a.png" caption="캡션" width="70%" %}
-{% include youtube.html id="VIDEO_ID" start=30 caption="캡션" %}
-{% include video.html src="/assets/img/posts/clip.mp4" caption="캡션" %}
-````
+Use one Markdown file per job or project. Set `start` and `end` as `YYYY-MM`. Leave out `end` for a current role. The home page uses the latest job for the current title and employer. When copying an entry, remove its old `redirect_from` field.
 
-한국어 글이면 front matter에 `lang: ko`를 추가하세요.
+Save company logos in [assets/img/work-experience/logos/](assets/img/work-experience/logos/). Each job's `logo` block sets the file path (`src`), background color and display size for its card. The `image` field controls the link preview and doubles as the card image when you omit `logo`.
