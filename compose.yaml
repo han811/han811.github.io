@@ -10,7 +10,8 @@ services:
          && rm -rf /var/lib/apt/lists/* && gem install github-pages --no-document
         ENV HOME=/tmp
         WORKDIR /site
-    user: "${UID:-1000}:${GID:-1000}"
-    volumes: [".:/site"]
-    ports: ["4000:4000", "35729:35729"]   # 35729 = livereload
-    command: jekyll serve --host 0.0.0.0 --livereload
+    user: "1000:1000"
+    volumes: [".:/site:ro"]
+    ports: ["127.0.0.1:4000:4000", "127.0.0.1:35729:35729"]
+    # Keep generated files inside Linux so case-sensitive redirects work on macOS.
+    command: jekyll serve --host 0.0.0.0 --destination /tmp/_site --livereload --force_polling

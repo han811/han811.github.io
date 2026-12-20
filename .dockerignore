@@ -1,4 +1,2 @@
-.git
-_site
-.jekyll-cache
-assets
+# The preview mounts the source at runtime. The image only needs its inline Dockerfile.
+*
