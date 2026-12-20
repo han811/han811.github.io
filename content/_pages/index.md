@@ -62,8 +62,8 @@ permalink: /
 <section class="section" id="publications">
   <div class="section-head"><h2>Publications</h2><a class="more" href="{{ '/publications/' | relative_url }}">All publications &rarr;</a></div>
   <div class="pub-list">
-    {% assign selected = site.data.publications.papers | where: "selected", true %}
-    {% for pub in selected %}{% include pub.html pub=pub %}{% endfor %}
+    {% assign selected = site.data.publications | where: "home", true %}
+    {% for pub in selected %}{% include publication.html paper=pub %}{% endfor %}
   </div>
 </section>
 

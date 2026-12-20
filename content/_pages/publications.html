@@ -1,0 +1,16 @@
+---
+title: Publications
+description: Papers on robot learning, language models, and vocal health.
+permalink: /publications/
+redirect_from:
+  - /publication/
+---
+{% assign years = site.data.publications | group_by: "year" | sort: "name" | reverse %}
+{% for year in years %}
+  <h2 class="year">{{ year.name }}</h2>
+  <div class="pub-list">
+    {% for paper in year.items %}
+      {% include publication.html paper=paper %}
+    {% endfor %}
+  </div>
+{% endfor %}

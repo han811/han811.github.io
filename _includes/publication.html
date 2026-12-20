@@ -1,0 +1,34 @@
+{% assign paper = include.paper %}
+{% assign primary = paper.links | first | last %}
+{% capture author %}<span class="me">{{ site.author.name }}</span>{% endcapture %}
+<article class="pub">
+  {% if paper.image or paper.video %}
+    <a class="pub-thumb"{% if primary %} href="{{ primary | escape }}"{% endif %} tabindex="-1" aria-hidden="true">
+      {% if paper.video %}
+        <video src="{{ paper.video | relative_url }}"{% if paper.image %} poster="{{ paper.image | relative_url }}"{% endif %} muted loop playsinline preload="none"></video>
+      {% else %}
+        <img src="{{ paper.image | relative_url }}" alt="" loading="lazy">
+      {% endif %}
+    </a>
+  {% endif %}
+  <div class="pub-body">
+    <h3 class="pub-title">
+      {% if primary %}<a href="{{ primary | escape }}">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}
+    </h3>
+    <p class="pub-authors">{{ paper.authors | escape | replace: site.author.name, author }}</p>
+    <p class="pub-venue">
+      <span class="venue">{{ paper.venue }}{% if paper.venue != "Preprint" %} {{ paper.year }}{% endif %}</span>
+      {% if paper.award %}
+        <span class="award">{% include icon.html name="award" %}{{ paper.award }}</span>
+      {% endif %}
+      {% if paper.award_detail %}<span class="detail">{{ paper.award_detail }}</span>{% endif %}
+    </p>
+    {% if paper.links %}
+      <p class="pub-links">
+        {% for link in paper.links %}
+          <a href="{{ link[1] | escape }}">{{ link[0] | escape }}</a>
+        {% endfor %}
+      </p>
+    {% endif %}
+  </div>
+</article>
