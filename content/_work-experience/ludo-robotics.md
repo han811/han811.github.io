@@ -25,4 +25,6 @@ I developed a benchmark to evaluate how VLA models respond to people during a ta
 
 I developed VLA policies for object manipulation and improved the robot's localization pipeline for more accurate and reliable positioning.
 
+{% include youtube.html id="_iezEadcpPI" title="Ludi 0.2: An afternoon at work" caption="Ludi 0.2 helps a coworker get his favorite snack. Video by Ludo Robotics." %}
+
 [Read the Ludi 0.2 research post](https://www.ludorobotics.ai/research/ludi-0-2)
