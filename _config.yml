@@ -37,6 +37,8 @@ nav:
 
 # ---- build (all plugins below are in GitHub Pages' allow-list) ----
 plugins: [jekyll-feed, jekyll-seo-tag, jekyll-sitemap, jekyll-redirect-from]
+collections_dir: content
+data_dir: content/_data
 collections:
   projects: { output: true, permalink: /projects/:name/ }
 defaults:
@@ -51,4 +53,5 @@ kramdown:
   input: GFM
   math_engine: ~   # leave $$…$$ as-is; KaTeX renders it in the browser (see assets/js/main.js)
 sass: { style: compressed }
+include: [_pages]
 exclude: [README.md, CLAUDE.md, compose.yaml]
