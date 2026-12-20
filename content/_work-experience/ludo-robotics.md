@@ -4,6 +4,10 @@ home: true
 role: AI/ML Research Engineer (Robotics)
 start: 2026-08
 end: 2026-11
+logo:
+  src: /assets/img/work-experience/logos/ludo-robotics.jpg
+  background: "#fff"
+  size: 5.25rem
 image: /assets/img/work-experience/ludo-robotics.jpg
 summary: Developed manipulation policies and a benchmark for social interaction with humanoid robots.
 tags: [Humanoid, VLA, Human-Robot Interaction]

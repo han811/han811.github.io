@@ -4,6 +4,10 @@ org: Deep Machine Lab (now BEN)
 role: Research Engineer Intern (Part-Time)
 start: 2020-07
 end: 2021-01
+logo:
+  src: /assets/img/work-experience/logos/dmlab.png
+  background: "#fff"
+  size: 4.65rem
 image: /assets/img/work-experience/dmlab.jpg
 summary: Real-time face and object detection on the Google Coral Edge TPU, and a DialoGPT-based chatbot for an emotion-aware interactive avatar.
 tags: [Edge AI, Object Detection, Chatbot]

@@ -419,6 +419,7 @@ main { padding-block: 2.5rem 4rem; }
   color: var(--text);
   &:hover { text-decoration: none; }
   &:hover h3 { color: var(--accent); text-decoration: underline; }
+  &:hover .card-logo { border-color: var(--accent); }
   h3 { font-size: 1rem; margin-bottom: 0.2rem; }
   p { color: var(--text-muted); font-size: 0.9rem; margin: 0; }
   .card-meta { margin-bottom: 0.4rem; font-size: 0.8rem; color: var(--text-faint); }
@@ -430,6 +431,12 @@ main { padding-block: 2.5rem 4rem; }
   border-radius: 0.65rem;
   border: 1px solid var(--border);
   margin-bottom: 0.85rem;
+}
+.card-logo {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  img { width: var(--logo-size); height: var(--logo-size); object-fit: contain; }
 }
 
 // Publication and post lists

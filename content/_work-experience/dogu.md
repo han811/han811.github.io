@@ -3,6 +3,10 @@ title: DOGU
 role: Software Engineer Intern
 start: 2020-03
 end: 2020-05
+logo:
+  src: /assets/img/work-experience/logos/dogu.png
+  background: "#101010"
+  size: 6.4rem
 image: /assets/img/work-experience/dogu.jpg
 summary: Autonomous charging-station docking and a ROS 1 / Gazebo simulation environment for the Robjet mobile robot.
 tags: [Navigation, ROS, Simulation]

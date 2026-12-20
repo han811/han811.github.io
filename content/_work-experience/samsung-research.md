@@ -4,6 +4,10 @@ home: true
 role: Robotics Research Engineer
 start: 2022-07
 end: 2026-08
+logo:
+  src: /assets/img/work-experience/logos/samsung-research.jpg
+  background: "#000"
+  size: 7.5rem
 image: /assets/img/work-experience/samsung-research.jpg
 summary: Developed robot learning methods for precision assembly and deployed sound source localization on Samsung Ballie.
 tags: [VLA, Imitation Learning, Reinforcement Learning, Humanoid, Sound Source Localization]

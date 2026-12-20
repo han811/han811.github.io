@@ -2,7 +2,11 @@
 <div class="cards">
   {% for item in cards %}
     <a class="card" href="{{ item.url | relative_url }}">
-      {% if item.image %}
+      {% if item.logo %}
+        <div class="card-media card-logo" style="background-color: {{ item.logo.background | escape }}; --logo-size: {{ item.logo.size | escape }}">
+          <img src="{{ item.logo.src | relative_url }}" alt="" loading="lazy">
+        </div>
+      {% elsif item.image %}
         <img class="card-media" src="{{ item.image | relative_url }}" alt="" loading="lazy">
       {% endif %}
       <h3>{{ item.title | escape }}</h3>

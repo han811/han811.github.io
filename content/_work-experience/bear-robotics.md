@@ -3,6 +3,10 @@ title: Bear Robotics
 role: Software Engineer Intern
 start: 2022-04
 end: 2022-07
+logo:
+  src: /assets/img/work-experience/logos/bear-robotics.jpg
+  background: "#14afff"
+  size: 7.75rem
 image: /assets/img/work-experience/bear-robotics.jpg
 summary: Graph-based SLAM and visual SLAM (ORB-SLAM3, UcoSLAM) benchmarking for the Servi serving robot.
 tags: [SLAM, Navigation, ROS]
